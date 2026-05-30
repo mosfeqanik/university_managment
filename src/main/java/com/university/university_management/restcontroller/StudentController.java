@@ -12,20 +12,24 @@ import java.util.List;
 public class StudentController {
 
     @Autowired
-    private StudentService studentServiceImpl;
+    private StudentService studentService;
 
-    @PostMapping()
+
+    @PostMapping("/add")
     public Student saveStudent(@RequestBody Student student){
-        return studentServiceImpl.addStudent(student);
+        return studentService.addStudent(student);
     }
-    @GetMapping()
+    @GetMapping("/all")
     public List<Student> getAllStudents(){
-        return studentServiceImpl.getAllStudents();
+        return studentService.getAllStudents();
     }
     @DeleteMapping("{id}")
     public void deleteStudents(@PathVariable long id){
-        studentServiceImpl.deleteStudent(id);
+        studentService.deleteStudent(id);
     }
-
+    @PutMapping()
+    public Student updateStudent(@RequestBody Student student) {
+        return studentService.update(student);
+    }
 
 }

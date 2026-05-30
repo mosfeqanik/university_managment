@@ -29,9 +29,13 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
-    public  Student deleteStudent(Long id) {
+    public Student update(Student student) {
+        return studentRepository.save(student);
+    }
+
+    @Override
+    public void deleteStudent(Long id) {
         studentRepository.deleteById(id);
-        return null;
     }
 
 //    @Override
