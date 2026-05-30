@@ -28,6 +28,12 @@ public class StudentServiceImpl implements StudentService {
         return null;
     }
 
+    @Override
+    public  Student deleteStudent(Long id) {
+        studentRepository.deleteById(id);
+        return null;
+    }
+
 //    @Override
 //    public Student findStudent(Long id) {
 ////        return studentRepository.findById(id);
