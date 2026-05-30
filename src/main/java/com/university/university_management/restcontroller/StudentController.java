@@ -1,13 +1,21 @@
 package com.university.university_management.restcontroller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.university.university_management.entity.Student;
+import com.university.university_management.service.StudentService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
+@RequestMapping("api/student")
 public class StudentController {
-    @GetMapping("/students")
-    public String home(){
-        return  "Hello world";
+
+    @Autowired
+    private StudentService studentServiceImpl;
+
+    @PostMapping()
+    public Student saveStudent(@RequestBody Student student){
+        return studentServiceImpl.addStudent(student);
     }
+
 
 }

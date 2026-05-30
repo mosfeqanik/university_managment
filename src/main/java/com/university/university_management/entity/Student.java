@@ -1,14 +1,20 @@
 package com.university.university_management.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
+
 
 @Entity
+@Table(name = "student")
 @Data
+@Setter
+@Getter
+@AllArgsConstructor
+@NoArgsConstructor
 public class Student{
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
     private String name;
     @Column(unique = true)
     private String cellNo;
@@ -16,5 +22,4 @@ public class Student{
     private String email;
     private int age;
     private String address;
-
 }
