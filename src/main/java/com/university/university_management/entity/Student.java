@@ -22,4 +22,8 @@ public class Student{
     private String email;
     private int age;
     private String address;
+
+    @ManyToOne
+    @JoinColumn(name = "department_id")
+    private Department department;
 }
