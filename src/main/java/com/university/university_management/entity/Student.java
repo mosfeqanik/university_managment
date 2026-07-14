@@ -11,12 +11,12 @@ import lombok.*;
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Student{
+public class Student {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
-    @Column(unique = true)
+    @Column(unique = true, nullable = false)
     private String cellNo;
     @Column(unique = true)
     private String email;
@@ -25,5 +25,6 @@ public class Student{
 
     @ManyToOne
     @JoinColumn(name = "department_id")
+//    @JsonBackReference
     private Department department;
 }
