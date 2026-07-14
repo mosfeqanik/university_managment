@@ -21,7 +21,7 @@ public class Department {
 
 
     @OneToMany(mappedBy = "department")
-    @JsonBackReference
+//    @JsonBackReference
     private List<Student> students;
 
 
